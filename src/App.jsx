@@ -42,6 +42,10 @@ function App() {
     }
   }
 
+  const fillTestData = () => {
+    setHeadline('7 Proven Ways to Double Your Website Traffic in 30 Days')
+  }
+
   return (
     <div className="bg-glow bg-grid min-h-screen">
       <div className="relative z-10 max-w-4xl mx-auto px-4 py-12">
@@ -66,6 +70,16 @@ function App() {
             Score your headline on word balance, length, sentiment, and structure. Get specific, actionable tips to write headlines that grab attention and drive clicks.
           </p>
         </header>
+
+        <div className="flex justify-end mb-4">
+          <button
+            type="button"
+            onClick={fillTestData}
+            className="px-3 py-1.5 text-xs font-mono bg-prince/20 text-prince border border-prince/30 rounded hover:bg-prince/30 transition-colors focus:outline-none focus:ring-2 focus:ring-prince focus:ring-offset-2 focus:ring-offset-abyss"
+          >
+            Fill Test Data
+          </button>
+        </div>
 
         {/* Input Area */}
         <div className="card-gradient border border-metal/20 rounded-2xl p-6 sm:p-8 mb-8 animate-fadeIn">
