@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react'
+import { useState, useRef, useCallback } from 'react'
 import { analyzeHeadline } from './analyzer.js'
 import ScoreGauge from './ScoreGauge.jsx'
 import WordBalanceCard from './WordBalanceCard.jsx'
@@ -34,13 +34,13 @@ function App() {
     }
   }
 
-  const handleHistoryClick = (h) => {
+  const handleHistoryClick = useCallback((h) => {
     setHeadline(h)
     const analysis = analyzeHeadline(h)
     if (analysis) {
       setResult(analysis)
     }
-  }
+  }, [])
 
   const fillTestData = () => {
     setHeadline('7 Proven Ways to Double Your Website Traffic in 30 Days')
@@ -48,7 +48,7 @@ function App() {
 
   return (
     <div className="bg-glow bg-grid min-h-screen">
-      <div className="relative z-10 max-w-4xl mx-auto px-4 py-12">
+      <div className="relative z-10 max-w-[1600px] mx-auto px-4 py-12">
         {/* Breadcrumb */}
         <nav className="mb-8 text-sm text-galactic">
           <a href="https://seo-tools-tau.vercel.app/" className="text-azure hover:text-white transition-colors">Free Tools</a>
@@ -157,10 +157,10 @@ function App() {
 
             {/* Breakdown Cards */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-              <WordBalanceCard data={result.wordBalance} />
-              <LengthCard data={result.length} />
-              <HeadlineTypeCard data={result.headlineType} />
-              <SentimentCard data={result.sentiment} />
+              <div className="animate-slideUp" style={{ animationDelay: '0s' }}><WordBalanceCard data={result.wordBalance} /></div>
+              <div className="animate-slideUp" style={{ animationDelay: '0.08s' }}><LengthCard data={result.length} /></div>
+              <div className="animate-slideUp" style={{ animationDelay: '0.16s' }}><HeadlineTypeCard data={result.headlineType} /></div>
+              <div className="animate-slideUp" style={{ animationDelay: '0.24s' }}><SentimentCard data={result.sentiment} /></div>
             </div>
 
             {/* Suggestions */}
